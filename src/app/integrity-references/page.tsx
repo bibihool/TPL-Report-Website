@@ -4,22 +4,18 @@ export default function IntegrityReferencesPage() {
   return (
     <div>
       <div className="page-header">
-        <p className="eyebrow">Topic 5 &amp; Section C • Academic Integrity &amp; References</p>
-        <h1>Group Declaration, Code/AI Origin &amp; APA Bibliography</h1>
+        <p className="eyebrow">TO-DO • Academic Integrity &amp; Submission Checklist</p>
+        <h1>Integrity Declaration, AI Disclosure &amp; Final Submission</h1>
         <p style={{ marginBottom: 0, color: "var(--text-muted)" }}>
-          Multimedia University FIST academic integrity declaration, project milestone record, AI usage disclosure,
-          and APA 7th edition references.
+          Complete all items before <strong>14 Jan 2027, 10:00 AM</strong>.
         </p>
       </div>
 
-      <h2>5.1 Group Member &amp; Academic Integrity Declaration (Trimester 2630)</h2>
-      <div className="callout">
-        <strong>Declaration Statement:</strong> We hereby declare that all group members&apos; names are correctly
-        included. We certify that no part of this assignment has been copied from any other student&apos;s work or from
-        any other source except where due acknowledgement is made in the references. Every member is able to explain
-        and defend all submitted content, including declared AI-assisted parts.
+      <div className="callout danger">
+        <strong>Plagiarism penalty: -40 marks.</strong> Every member must be able to explain and defend all submitted content.
       </div>
 
+      <h2>1. Group Declaration (All 4 Members Must Sign)</h2>
       <div className="table-wrap">
         <table>
           <thead>
@@ -38,43 +34,57 @@ export default function IntegrityReferencesPage() {
               <td><code>251UT240VZ</code></td>
               <td><code>YII CHIN HOO</code></td>
               <td>Topic 1 (Background), Website Setup, Auth (<code>lib/auth.ts</code>)</td>
-              <td><em>Signed</em></td>
-              <td>14 Jan 2027</td>
+              <td>☐ <em>Pending</em></td>
+              <td>☐ <em>Pending</em></td>
             </tr>
             <tr>
               <td>2</td>
               <td><code>251UT240V1</code></td>
               <td><code>LEW JIA SIONG</code></td>
-              <td>Topic 2 (Names/Expressions), REST API (<code>api/notes/route.ts</code>)</td>
-              <td><em>Signed</em></td>
-              <td>14 Jan 2027</td>
+              <td>Topic 2 (Names/Expressions), REST API (<code>app/api/chat/route.ts</code>)</td>
+              <td>☐ <em>Pending</em></td>
+              <td>☐ <em>Pending</em></td>
             </tr>
             <tr>
               <td>3</td>
               <td><code>253UT256DC</code></td>
               <td><code>YU ZI H'NG</code></td>
-              <td>Topic 2 (Control/Subprograms), File Reader (<code>lib/tools.ts</code>)</td>
-              <td><em>Signed</em></td>
-              <td>14 Jan 2027</td>
+              <td>Topic 2 (Control/Subprograms), File Reader &amp; MCP (<code>lib/tools.ts</code>)</td>
+              <td>☐ <em>Pending</em></td>
+              <td>☐ <em>Pending</em></td>
             </tr>
             <tr>
               <td>4</td>
               <td><code>253UT25651</code></td>
               <td><code>ALJAM BASSAM</code></td>
-              <td>Topic 3 &amp; 4 (MCP Route <code>api/mcp/route.ts</code>, Training &amp; Video)</td>
-              <td><em>Signed</em></td>
-              <td>14 Jan 2027</td>
+              <td>Topic 3 &amp; 4 (MCP Route <code>app/api/[transport]/route.ts</code>, Training &amp; Video)</td>
+              <td>☐ <em>Pending</em></td>
+              <td>☐ <em>Pending</em></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>5.2 Code Origin &amp; Declared AI Tools Usage</h2>
-      <p>
-        <strong>Sample Application Origin:</strong> <em>Next.js MCP Chatbot</em> was developed by our group using
-        official open-source libraries from Next.js (MIT License), <code>@modelcontextprotocol/sdk</code> (MIT
-        License), <code>mcp-handler</code> (Apache-2.0 License), <code>@libsql/client</code> (MIT License), and <code>jose</code> (MIT License).
-      </p>
+      <div className="card">
+        <p>
+          <strong>Declaration Statement:</strong> We hereby declare that all group members&apos; names are correctly
+          included. We certify that no part of this assignment has been copied from any other student&apos;s work or from
+          any other source except where due acknowledgement is made in the references. Every member is able to explain
+          and defend all submitted content, including declared AI-assisted parts.
+        </p>
+        <p style={{ marginBottom: 0 }}>
+          <strong>Action:</strong> Print this page or use digital signatures. All 4 members must sign before submission.
+        </p>
+      </div>
+
+      <h2>2. Code Origin &amp; AI Tools Disclosure</h2>
+      <div className="card">
+        <p>
+          <strong>Sample Application Origin:</strong> <em>Next.js MCP Chatbot</em> was developed by our group using
+          official open-source libraries from Next.js (MIT License), <code>@modelcontextprotocol/sdk</code> (MIT
+          License), <code>mcp-handler</code> (Apache-2.0 License), <code>@libsql/client</code> (MIT License), and <code>jose</code> (MIT License).
+        </p>
+      </div>
       <div className="table-wrap">
         <table>
           <thead>
@@ -83,124 +93,160 @@ export default function IntegrityReferencesPage() {
               <th>Purpose</th>
               <th>Affected Parts</th>
               <th>Human Verification</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Gemini (Google AI)</strong></td>
-              <td>Structuring report sections against the TPL 6213 rubric, verifying APA 7th formatting, and scaffolding Next.js App Router pages.</td>
-              <td>Report web pages and initial <code>api/mcp/route.ts</code> template.</td>
-              <td>All code was compiled under <code>tsc --strict</code>, tested locally and on Vercel, and reviewed by all 4 members.</td>
+              <td>Structuring report sections against the TPL 6213 rubric, verifying APA 7th formatting, scaffolding Next.js App Router pages.</td>
+              <td>Report web pages and initial <code>app/api/[transport]/route.ts</code> template.</td>
+              <td>All code compiled under <code>tsc --strict</code>, tested locally and on Vercel, reviewed by all 4 members.</td>
+              <td>☐ Declared &amp; Verified</td>
             </tr>
             <tr>
               <td><strong>GitHub Copilot</strong></td>
               <td>Inline TypeScript autocompletion for SQL queries and Zod schemas.</td>
               <td><code>app/api/chat/route.ts</code> and <code>lib/tools.ts</code>.</td>
               <td>Verified line-by-line during team code walkthroughs; all members can defend every function.</td>
+              <td>☐ Declared &amp; Verified</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>5.3 Project Milestones &amp; Achievements</h2>
+      <h2>3. APA 7th Edition References — Verify All Entries</h2>
       <div className="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Week</th>
-              <th>Milestone</th>
-              <th>Team Responsibility</th>
+              <th>#</th>
+              <th>Reference</th>
+              <th>URL Verified</th>
+              <th>Format Checked</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Week 3</td>
-              <td><strong>M1 Proposal &amp; Website Skeleton:</strong> Group list, TypeScript + Next.js (MCP) selection, two-source popularity evidence, multi-page Next.js structure.</td>
-              <td>All Members</td>
+              <td>1</td>
+              <td>Anthropic. (2024). <em>Introducing the Model Context Protocol</em>. Anthropic News.</td>
+              <td>☐</td>
+              <td>☐</td>
+              <td>☐</td>
             </tr>
             <tr>
-              <td>Week 4</td>
-              <td><strong>Background Research (Topic 1):</strong> History, paradigms, GitHub Octoverse &amp; Stack Overflow 2026 analysis, Sebesta implementation model.</td>
-              <td>Member 1 &amp; Member 3</td>
+              <td>2</td>
+              <td>GitHub. (2025, Oct 28). <em>Octoverse: A new developer joins GitHub every second as AI leads TypeScript to #1</em>. The GitHub Blog.</td>
+              <td>☐</td>
+              <td>☐</td>
+              <td>☐</td>
             </tr>
             <tr>
-              <td>Week 6</td>
-              <td><strong>M2 Sample Application Checkpoint:</strong> Next.js MCP Chatbot running with SQLite/Turso, signed-cookie auth, file reader, MCP route, and system flowchart.</td>
-              <td>Member 2, Member 3 &amp; Member 4</td>
+              <td>3</td>
+              <td>Microsoft. (2026). <em>TypeScript documentation: Handbook and language specification</em>.</td>
+              <td>☐</td>
+              <td>☐</td>
+              <td>☐</td>
             </tr>
             <tr>
-              <td>Weeks 6–10</td>
-              <td><strong>Training Video (&lt;10 mins) &amp; Vercel Deployment:</strong> Record 8-min walkthrough video; deploy live sample app and report site to Vercel Free Tier.</td>
-              <td>All Members</td>
+              <td>4</td>
+              <td>Model Context Protocol. (2026). <em>TypeScript SDK (@modelcontextprotocol/server) documentation</em>. GitHub.</td>
+              <td>☐</td>
+              <td>☐</td>
+              <td>☐</td>
             </tr>
             <tr>
-              <td>Week 12</td>
-              <td><strong>Live Short Training (15 mins + 5 mins Q&amp;A):</strong> Classroom demo, 5-question assessed quiz, and performance evaluation.</td>
-              <td>All Members</td>
+              <td>5</td>
+              <td>Sebesta, R. W. (2022). <em>Concepts of programming languages</em> (12th ed.). Pearson.</td>
+              <td>N/A (book)</td>
+              <td>☐</td>
+              <td>☐</td>
             </tr>
             <tr>
-              <td>14 Jan 2027</td>
-              <td><strong>Final Submission (10:00 AM):</strong> Softcopy PDF compiled from the web report, live URLs, and signed Declaration.</td>
-              <td>All Members</td>
+              <td>6</td>
+              <td>Stack Overflow. (2026). <em>2026 Stack Overflow Developer Survey: Technology and programming languages</em>.</td>
+              <td>☐</td>
+              <td>☐</td>
+              <td>☐</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Vercel. (2025, Oct 21). <em>Next.js 16 release notes: Turbopack, Cache Components, and Next.js DevTools MCP</em>.</td>
+              <td>☐</td>
+              <td>☐</td>
+              <td>☐</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Vercel Labs. (2026). <em>mcp-handler: Run a Model Context Protocol server on Next.js</em>. GitHub.</td>
+              <td>☐</td>
+              <td>☐</td>
+              <td>☐</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>5.4 References (APA 7th Edition)</h2>
-      <div className="card">
-        <ul style={{ listStyleType: "none", paddingLeft: 0, marginBottom: 0 }}>
-          <li style={{ paddingLeft: "2rem", textIndent: "-2rem", marginBottom: "0.75rem" }}>
-            Anthropic. (2024). <em>Introducing the Model Context Protocol</em>. Anthropic News.{" "}
-            <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noreferrer">
-              https://www.anthropic.com/news/model-context-protocol
-            </a>
-          </li>
-          <li style={{ paddingLeft: "2rem", textIndent: "-2rem", marginBottom: "0.75rem" }}>
-            GitHub. (2025, October 28). <em>Octoverse: A new developer joins GitHub every second as AI leads TypeScript to #1</em>. The GitHub Blog.{" "}
-            <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/" target="_blank" rel="noreferrer">
-              https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/
-            </a>
-          </li>
-          <li style={{ paddingLeft: "2rem", textIndent: "-2rem", marginBottom: "0.75rem" }}>
-            Microsoft. (2026). <em>TypeScript documentation: Handbook and language specification</em>.{" "}
-            <a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noreferrer">
-              https://www.typescriptlang.org/docs/
-            </a>
-          </li>
-          <li style={{ paddingLeft: "2rem", textIndent: "-2rem", marginBottom: "0.75rem" }}>
-            Model Context Protocol. (2026). <em>TypeScript SDK (@modelcontextprotocol/server) documentation</em>. GitHub.{" "}
-            <a href="https://github.com/modelcontextprotocol/typescript-sdk" target="_blank" rel="noreferrer">
-              https://github.com/modelcontextprotocol/typescript-sdk
-            </a>
-          </li>
-          <li style={{ paddingLeft: "2rem", textIndent: "-2rem", marginBottom: "0.75rem" }}>
-            Sebesta, R. W. (2022). <em>Concepts of programming languages</em> (12th ed.). Pearson.
-          </li>
-          <li style={{ paddingLeft: "2rem", textIndent: "-2rem", marginBottom: "0.75rem" }}>
-            Stack Overflow. (2026). <em>2026 Stack Overflow Developer Survey: Technology and programming languages</em>.{" "}
-            <a href="https://survey.stackoverflow.co/2026/technology" target="_blank" rel="noreferrer">
-              https://survey.stackoverflow.co/2026/technology
-            </a>
-          </li>
-          <li style={{ paddingLeft: "2rem", textIndent: "-2rem", marginBottom: "0.75rem" }}>
-            Vercel. (2025, October 21). <em>Next.js 16 release notes: Turbopack, Cache Components, and Next.js DevTools MCP</em>.{" "}
-            <a href="https://nextjs.org/blog/next-16" target="_blank" rel="noreferrer">
-              https://nextjs.org/blog/next-16
-            </a>
-          </li>
-          <li style={{ paddingLeft: "2rem", textIndent: "-2rem", marginBottom: 0 }}>
-            Vercel Labs. (2026). <em>mcp-handler: Run a Model Context Protocol server on Next.js and Fetch-compatible frameworks</em>. GitHub.{" "}
-            <a href="https://github.com/vercel-labs/mcp-handler" target="_blank" rel="noreferrer">
-              https://github.com/vercel-labs/mcp-handler
-            </a>
-          </li>
-        </ul>
+      <h2>4. Final Submission Package</h2>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Details</th>
+              <th>Owner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Compiled PDF Report</td>
+              <td>Generated from <code>/print</code> page (Ctrl+P → Save as PDF). All 5 pages, APA refs, working links.</td>
+              <td>Member 1</td>
+              <td>☐</td>
+            </tr>
+            <tr>
+              <td>Live Report URL</td>
+              <td>{'https://<report>.vercel.app'}</td>
+              <td>Member 1</td>
+              <td>☐</td>
+            </tr>
+            <tr>
+              <td>Sample Application URL</td>
+              <td>{'https://<app>.vercel.app'}</td>
+              <td>Member 1</td>
+              <td>☐</td>
+            </tr>
+            <tr>
+              <td>MCP Endpoint URL</td>
+              <td>{'https://<app>.vercel.app/api/mcp'}</td>
+              <td>Member 4</td>
+              <td>☐</td>
+            </tr>
+            <tr>
+              <td>Signed Declaration</td>
+              <td>Scanned/PDF of all 4 signatures from Section 1 above.</td>
+              <td>All</td>
+              <td>☐</td>
+            </tr>
+            <tr>
+              <td>Training Video Link</td>
+              <td>Unlisted YouTube or Google Drive link (8-min walkthrough).</td>
+              <td>Member 4</td>
+              <td>☐</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className="callout success">
+        <strong>Submit by 10:00 AM, 14 January 2027</strong> via LMS: PDF + all URLs + signed declaration.
       </div>
 
       <div className="page-nav">
         <Link href="/short-training" className="btn">
-          &larr; Page 4: Short Training
+          &larr; To-Do: Training &amp; Deployment
         </Link>
         <Link href="/print" className="btn btn-primary">
           Open Compile-to-PDF View &rarr;

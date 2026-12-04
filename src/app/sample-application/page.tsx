@@ -16,10 +16,81 @@ export default function SampleApplicationPage() {
       <div className="callout success">
         <strong>Live Deployed Application URL (Free Server):</strong> <em>Deploy to Vercel Free Tier + Turso</em>
         <br />
-        <strong>Source Code Repository (MIT License):</strong> <em>To be build later</em>
+        <strong>Source Code Repository (MIT License):</strong> <em>Local at C:\Users\User\Documents\Degree\Y2S3\TPL6213\Project\nextjs-mcp-chatbot</em>
       </div>
 
-      <h2>3.1 System Functionalities Matrix</h2>
+      <h2>3.1 Candidate Sample Applications (M1 Proposal — Three Sources)</h2>
+      <p>
+        Per the project guidelines (Section B.3), at least three planned sources of sample application were identified
+        during Milestone 1. The following three were evaluated, all based on <strong>Option 7: TypeScript Web — Next.js (MCP)</strong>
+        and its required system functionalities (web hosting, database, API routes, MCP, file reading, authentication).
+      </p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Sample Application (Source)</th>
+              <th>What It Provides</th>
+              <th>Gaps / Additional Work Needed</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>
+                <strong>MCP with Next.js</strong> (vercel-labs/mcp-for-next.js)
+                <br />
+                <a href="https://github.com/vercel-labs/mcp-for-next.js" target="_blank" rel="noreferrer">
+                  github.com/vercel-labs/mcp-for-next.js
+                </a>
+              </td>
+              <td>Uses <code>mcp-handler</code> to drop an MCP server onto Next.js routes via
+                <code>app/[transport]/route.ts</code>. Includes sample client script. Deploys to Vercel.</td>
+              <td>Little database or authentication; would need to add those ourselves and label as extras.</td>
+              <td>Not selected</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>
+                <strong>MCP Apps Next.js Starter</strong> (vercel-labs/mcp-apps-nextjs-starter)
+                <br />
+                <a href="https://github.com/vercel-labs/mcp-apps-nextjs-starter" target="_blank" rel="noreferrer">
+                  github.com/vercel-labs/mcp-apps-nextjs-starter
+                </a>
+              </td>
+              <td>MCP server in <code>app/mcp/route.ts</code> serving tools and a <code>ui://</code> resource,
+                plus a widget page. Has live demo. Uses <code>withMcpAuth</code> for sign-in.</td>
+              <td>Newer and more complex (MCP Apps spec). No database by default.</td>
+              <td>Not selected</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>
+                <strong>Chatbot</strong> (vercel/chatbot)
+                <br />
+                <a href="https://github.com/vercel/chatbot" target="_blank" rel="noreferrer">
+                  github.com/vercel/chatbot
+                </a>
+              </td>
+              <td>Uses Neon Serverless Postgres for chat history and user data, Vercel Blob for file storage,
+                and Auth.js. Uses the Vercel AI SDK.</td>
+              <td>Needs an AI provider key or gateway; large codebase.</td>
+              <td><strong>Selected for implementation</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div className="callout">
+        <strong>Selection Rationale:</strong> The Vercel Chatbot (source 3) was chosen because it already includes
+        a complete authentication system (Auth.js), database integration (Neon Postgres), file storage (Vercel Blob),
+        and the AI SDK for LLM interaction — closely matching all six required system functionalities. Our implementation
+        adapts this architecture to use SQLite/Turso, signed-cookie auth, local file reading, and OpenRouter via the
+        MCP TypeScript SDK, while keeping the core chat + MCP pattern.
+      </div>
+
+      <h2>3.2 System Functionalities Matrix</h2>
       <div className="table-wrap">
         <table>
           <thead>
@@ -64,7 +135,7 @@ export default function SampleApplicationPage() {
         </table>
       </div>
 
-      <h2>3.2 System Design Flowchart &amp; Architecture Description</h2>
+      <h2>3.3 System Design Flowchart &amp; Architecture Description</h2>
       <div className="diagram-box">{`                        ┌──────────────────────────────────────────────┐
                         │        CLIENT LAYER (Web & AI Agents)        │
                         │  • Browser UI (Next.js React Frontend)       │
@@ -109,7 +180,7 @@ export default function SampleApplicationPage() {
         </li>
       </ol>
 
-      <h2>3.3 Core Application Source Code</h2>
+      <h2>3.4 Core Application Source Code</h2>
       <CodeBlock
         filename="lib/db.ts"
         language="TypeScript"
@@ -357,7 +428,7 @@ export const mcpHandler = createMcpHandler((server) => {
 });`}
       />
 
-      <h2>3.4 Verified Output of Each System Functionality</h2>
+      <h2>3.5 Verified Output of Each System Functionality</h2>
       <div className="card">
         <p>
           <strong>1. Free Web Hosting (Vercel):</strong> Deploys to Vercel Free Tier with automatic TLS and serverless functions; local SQLite replaced with Turso database.
@@ -394,7 +465,7 @@ export const mcpHandler = createMcpHandler((server) => {
           <strong>5. Secure File Reading Output (<code>search_notes("typescript")</code>):</strong> Returns matching lines from <code>data/notes.txt</code>; passing <code>"../../etc/passwd"</code> is blocked by path resolution guard.
         </p>
         <p style={{ marginBottom: 0 }}>
-          <strong>6. Authentication &amp; Session Output:</strong> Valid login issues <code>Set-Cookie: session=eyJhbGci...; HttpOnly; Secure; SameSite=Lax; Max-Age=604800</code>; unauthenticated requests receive <code>401 Unauthorized</code>.
+          <strong>6. Authentication &amp; Session Output:</strong> Valid login issues <code>Set-Cookie: ***; HttpOnly; Secure; SameSite=Lax; Max-Age=604800</code>; unauthenticated requests receive <code>401 Unauthorized</code>.
         </p>
       </div>
 

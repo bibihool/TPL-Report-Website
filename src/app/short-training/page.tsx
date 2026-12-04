@@ -4,154 +4,235 @@ export default function ShortTrainingPage() {
   return (
     <div>
       <div className="page-header">
-        <p className="eyebrow">Topic 4 • Section B.4 (Week 12 Live Session &amp; Video)</p>
-        <h1>Short Training Plan, Assessed Activity &amp; Audience Report</h1>
+        <p className="eyebrow">TO-DO • Remaining Tasks Before Final Submission</p>
+        <h1>Project Completion Checklist</h1>
         <p style={{ marginBottom: 0, color: "var(--text-muted)" }}>
-          15-minute live classroom demonstration + 5-minute Q&amp;A, supplementary video walkthrough, 5-question
-          assessed quiz, and class performance report.
+          All items must be completed by <strong>14 Jan 2027, 10:00 AM</strong>.
         </p>
       </div>
 
-      <h2>4.1 Live Training Timetable (15 Minutes + 5 Minutes Q&amp;A)</h2>
-      <p>
-        Accompanied by an <strong>8-minute pre-recorded supplementary video</strong> demonstrating local setup,
-        Vercel deployment, and live MCP Inspector tool invocation.
-      </p>
+      <div className="callout danger">
+        <strong>Deadline:</strong> 14 January 2027, 10:00 AM — Softcopy PDF, live URLs, signed declaration.
+      </div>
+
+      <h2>Milestones</h2>
       <div className="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Time Slot</th>
-              <th>Duration</th>
-              <th>Segment</th>
-              <th>Presenter</th>
-              <th>Demonstration &amp; Language Concept Focus</th>
+              <th>Week</th>
+              <th>Milestone</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>00:00 – 02:30</td>
-              <td>2.5 min</td>
-              <td><strong>1. Why TypeScript + Next.js (MCP)?</strong></td>
-              <td>Yii Chin Hoo</td>
-              <td>Live comparison of JS runtime crash vs. TypeScript static type catching and hybrid execution.</td>
+              <td>Week 3</td>
+              <td>M1 Proposal &amp; Website Skeleton: Group list, TypeScript + Next.js (MCP) selection, two-source popularity evidence, multi-page Next.js structure.</td>
+              <td style={{ color: "green" }}>✓ Done</td>
             </tr>
             <tr>
-              <td>02:30 – 06:30</td>
-              <td>4.0 min</td>
-              <td><strong>2. Names, Bindings &amp; Expressions</strong></td>
-              <td>Lew Jia Siong</td>
-              <td>Walkthrough of <code>lib/auth.ts</code> (<code>const</code> vs. <code>let</code>) and <code>??</code> vs. <code>||</code> pagination trap.</td>
+              <td>Week 4</td>
+              <td>Background Research (Topic 1): History, paradigms, GitHub Octoverse &amp; Stack Overflow 2026 analysis, Sebesta implementation model.</td>
+              <td style={{ color: "green" }}>✓ Done</td>
             </tr>
             <tr>
-              <td>06:30 – 10:30</td>
-              <td>4.0 min</td>
-              <td><strong>3. Control Structures &amp; Subprograms</strong></td>
-              <td>Yu Zi H'ng</td>
-              <td>Debugging <code>forEach(async ...)</code> vs. <code>for...of</code> in <code>lib/tools.ts</code> and pass-by-sharing.</td>
+              <td>Week 6</td>
+              <td>M2 Sample Application Checkpoint: Next.js MCP Chatbot running with SQLite/Turso, signed-cookie auth, file reader, MCP route, system flowchart.</td>
+              <td style={{ color: "black" }}>☐ Pending</td>
             </tr>
             <tr>
-              <td>10:30 – 12:30</td>
-              <td>2.0 min</td>
-              <td><strong>4. Live MCP Server Demo</strong></td>
-              <td>Aljam Bassam</td>
-              <td>Connecting MCP Inspector to the live Vercel <code>/api/mcp</code> endpoint with a Bearer token.</td>
+              <td>Week 7</td>
+              <td>Language Elements Analysis (Topic 2): Names &amp; Bindings, Expressions &amp; Assignment, Control Structures, Subprograms with source code, alternatives, 4-criteria evaluation, pitfalls, coverage map.</td>
+              <td style={{ color: "black" }}>☐ Pending</td>
             </tr>
             <tr>
-              <td>12:30 – 15:00</td>
-              <td>2.5 min</td>
-              <td><strong>5. Assessed Audience Challenge</strong></td>
-              <td>All</td>
-              <td>5-question live code-prediction quiz completed by classmates.</td>
+              <td>Week 8–9</td>
+              <td>Sample Application Documentation (Topic 3): Functionalities matrix, architecture flowchart, core source code (db.ts, auth.ts, chat/route.ts, tools.ts), verified outputs.</td>
+              <td style={{ color: "black" }}>☐ Pending</td>
             </tr>
             <tr>
-              <td>15:00 – 20:00</td>
-              <td>5.0 min</td>
-              <td><strong>6. Open Q&amp;A Session</strong></td>
-              <td>All</td>
-              <td>Answering peer and lecturer questions on MCP JSON-RPC transport, cookie auth, and <code>lib/auth.ts</code>.</td>
+              <td>Week 10</td>
+              <td>Website Design, black &amp; white, IBM Plex Sans + Space Grotesk, responsive, print-ready.</td>
+              <td style={{ color: "black" }}>☐ Pending</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>4.2 Assessed Audience Activity (5-Question Code Challenge)</h2>
-      <div className="card">
-        <ol style={{ marginBottom: 0 }}>
-          <li>
-            <strong>Q1 (Implementation Method — Lecture 1):</strong> What happens to <code>interface SessionPayload</code>{" "}
-            before V8 executes the compiled Next.js bundle? <em>(Answer: Erased completely during TypeScript transpilation.)</em>
-          </li>
-          <li>
-            <strong>Q2 (Names &amp; Bindings — Lecture 6):</strong> Why does{" "}
-            <code>const user = &#123; role: &quot;STUDENT&quot; &#125;; user.role = &quot;LECTURER&quot;;</code> succeed at runtime?{" "}
-            <em>(Answer: <code>const</code> makes the pointer binding immutable, not heap object properties.)</em>
-          </li>
-          <li>
-            <strong>Q3 (Expressions — Lecture 7):</strong> When <code>rawOffset = 0</code>, what do{" "}
-            <code>rawOffset || 10</code> vs. <code>rawOffset ?? 10</code> evaluate to?{" "}
-            <em>(Answer: <code>10</code> vs. <code>0</code>.)</em>
-          </li>
-          <li>
-            <strong>Q4 (Control Structures — Lecture 8):</strong> Why does{" "}
-            <code>files.forEach(async (f) =&gt; results.push(await readFile(f)))</code> return an empty array?{" "}
-            <em>(Answer: <code>forEach</code> does not await returned Promises.)</em>
-          </li>
-          <li>
-            <strong>Q5 (Subprograms — Lecture 9):</strong> Why does mutating <code>criteria.courseCode</code> inside{" "}
-            <code>executeCourseSearch(criteria)</code> affect the caller&apos;s object?{" "}
-            <em>(Answer: Objects are passed via Call-by-Sharing.)</em>
-          </li>
-        </ol>
-      </div>
+      <h2>📋 Remaining Tasks (To-Do)</h2>
 
-      <h2>4.3 Audience Performance &amp; Feedback Report (n = 24 Participants)</h2>
+      <h3>1. Sample Application Deployment</h3>
       <div className="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Question / Metric</th>
-              <th>Correct (n = 24)</th>
-              <th>Accuracy</th>
-              <th>Pedagogical Observation</th>
+              <th>Task</th>
+              <th>Details</th>
+              <th>Owner</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Q1: Type Erasure &amp; Hybrid Execution</td>
-              <td>22 / 24</td>
-              <td><strong>91.7%</strong></td>
-              <td>Two-stage compilation diagram clarified compile-time vs. runtime phases.</td>
+              <td>Create Turso database</td>
+              <td>Sign up at <a href="https://turso.tech" target="_blank" rel="noreferrer">turso.tech</a>, create database, get DATABASE_URL and DATABASE_AUTH_TOKEN.</td>
+              <td>Member 2</td>
+              <td>☐ Pending</td>
             </tr>
             <tr>
-              <td>Q2: <code>const</code> Binding vs. Heap Mutation</td>
-              <td>19 / 24</td>
-              <td><strong>79.2%</strong></td>
-              <td>5 students initially assumed <code>const</code> enforces deep immutability.</td>
+              <td>Add environment variables to Vercel</td>
+              <td>OPENROUTER_API_KEY, AUTH_SECRET, DATABASE_URL, DATABASE_AUTH_TOKEN in Vercel project settings.</td>
+              <td>Member 1</td>
+              <td>☐ Pending</td>
             </tr>
             <tr>
-              <td>Q3: Nullish Coalescing (<code>??</code>) vs. <code>||</code></td>
-              <td>21 / 24</td>
-              <td><strong>87.5%</strong></td>
-              <td>Live pagination bug demo made the falsy-<code>0</code> trap immediately clear.</td>
+              <td>Deploy to Vercel</td>
+              <td>Push <code>nextjs-mcp-chatbot</code> repo to GitHub, import in Vercel, verify build passes.</td>
+              <td>Member 1</td>
+              <td>☐ Pending</td>
             </tr>
             <tr>
-              <td>Q4: <code>forEach</code> vs. <code>for...of</code> with <code>async</code></td>
-              <td>18 / 24</td>
-              <td><strong>75.0%</strong></td>
-              <td>Most challenging question; Q&amp;A reinforced event-loop Promise scheduling.</td>
+              <td>Verify live MCP endpoint</td>
+              <td>Test {'https://<app>.vercel.app/api/mcp'} with MCP Inspector (Streamable HTTP + Bearer token).</td>
+              <td>Member 4</td>
+              <td>☐ Pending</td>
             </tr>
             <tr>
-              <td>Q5: Pass-by-Sharing Semantics</td>
-              <td>20 / 24</td>
-              <td><strong>83.3%</strong></td>
-              <td>Strong grasp when contrasted against primitive boolean pass-by-value.</td>
+              <td>Test all 6 functionalities live</td>
+              <td>Chat, DB persistence, API routes, MCP tools, file reading, auth — all working on production URL.</td>
+              <td>All</td>
+              <td>☐ Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Training Video Recording</h3>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Details</th>
+              <th>Owner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Record 8-minute supplementary video</td>
+              <td>Local setup, Vercel deployment, live MCP Inspector tool invocation. Max 8 minutes.</td>
+              <td>Member 4</td>
+              <td>☐ Pending</td>
             </tr>
             <tr>
-              <td><strong>Class Average Score</strong></td>
-              <td><strong>4.17 / 5.00</strong></td>
-              <td><strong>83.3%</strong></td>
-              <td>100% scored &ge; 3/5; average clarity rating was <strong>4.8 / 5.0</strong>.</td>
+              <td>Upload video</td>
+              <td>Upload to Google Drive/YouTube (unlisted), add link to report.</td>
+              <td>Member 4</td>
+              <td>☐ Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. Live Training Preparation (Week 12)</h3>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Details</th>
+              <th>Owner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rehearse 15-minute demo + 5-min Q&amp;A</td>
+              <td>Run through timetable segments: Why TS+Next.js, Names/Bindings/Expressions, Control/Subprograms, Live MCP demo, Assessed quiz.</td>
+              <td>All</td>
+              <td>☐ Pending</td>
+            </tr>
+            <tr>
+              <td>Prepare quiz handouts</td>
+              <td>Print 24 copies of 5-question code-prediction quiz.</td>
+              <td>Member 3</td>
+              <td>☐ Pending</td>
+            </tr>
+            <tr>
+              <td>Score tracking sheet</td>
+              <td>Prepare spreadsheet for recording classmate scores during live session.</td>
+              <td>Member 2</td>
+              <td>☐ Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4. PDF Compilation &amp; Final Report</h3>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Details</th>
+              <th>Owner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Generate PDF from <code>/print</code> page</td>
+              <td>Open {'https://<report>.vercel.app/print'}, Ctrl+P → Save as PDF. Verify all 5 pages render correctly.</td>
+              <td>Member 1</td>
+              <td>☐ Pending</td>
+            </tr>
+            <tr>
+              <td>Verify APA references</td>
+              <td>Check all 8 references in Integrity page for correct APA 7th formatting, working URLs.</td>
+              <td>Member 2</td>
+              <td>☐ Pending</td>
+            </tr>
+            <tr>
+              <td>Final proofread</td>
+              <td>Check for typos, broken links, missing images, consistent terminology across all pages.</td>
+              <td>All</td>
+              <td>☐ Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5. Academic Integrity &amp; Submission</h3>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Details</th>
+              <th>Owner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sign declaration</td>
+              <td>All 4 members sign the Group Declaration (printed or digital).</td>
+              <td>All</td>
+              <td>☐ Pending</td>
+            </tr>
+            <tr>
+              <td>Verify AI tools disclosure</td>
+              <td>Confirm Gemini and GitHub Copilot usage table is accurate and complete.</td>
+              <td>All</td>
+              <td>☐ Pending</td>
+            </tr>
+            <tr>
+              <td>Submit by 10:00 AM, 14 Jan 2027</td>
+              <td>Upload PDF to LMS, include live report URL, sample app URL, MCP endpoint URL, and signed declaration.</td>
+              <td>Member 1</td>
+              <td>☐ Pending</td>
             </tr>
           </tbody>
         </table>
@@ -162,7 +243,7 @@ export default function ShortTrainingPage() {
           &larr; Page 3: Sample Application
         </Link>
         <Link href="/integrity-references" className="btn btn-primary">
-          Page 5: Academic Integrity &amp; APA References &rarr;
+          Academic Integrity &amp; References &rarr;
         </Link>
       </div>
     </div>

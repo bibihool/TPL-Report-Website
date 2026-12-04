@@ -14,6 +14,12 @@ export default function LanguageElementsPage() {
       </div>
 
       <h2>2.1 Names and Bindings (Lecture 6)</h2>
+      <p>
+        Per Lecture 6 (Mogensen Ch. 5), a variable has six attributes: Name, Address, Value, Type, Lifetime, and Scope.
+        Binding is the association between an entity and an attribute; binding time is when that association takes place
+        (Language design → Compile time → Link time → Load time → Run time). Static binding occurs before run time and
+        stays unchanged; dynamic binding occurs during execution and can change.
+      </p>
       <CodeBlock
         filename="lib/auth.ts (Lines 1–35)"
         code={`import { SignJWT, jwtVerify } from "jose";
@@ -49,20 +55,23 @@ export async function getSession(): Promise<SessionPayload | null> {
       />
       <ul>
         <li>
-          <strong>Scope:</strong> <code>TOKEN_ISSUER</code> and <code>SECRET_KEY</code> have{" "}
-          <strong>module scope</strong>, whereas <code>attemptCount</code> and <code>payload</code> have{" "}
-          <strong>block scope</strong> (<code>{"{ ... }"}</code>).
+          <strong>Scope:</strong> <code>ISSUER</code> and <code>SECRET</code> have <strong>module scope</strong>,
+          whereas <code>attemptCount</code> and <code>payload</code> have <strong>block scope</strong> ({'{' + ' … ' + '}'}).
         </li>
         <li>
-          <strong>Lifetime:</strong> <code>SECRET_KEY</code> has <strong>static/module lifetime</strong> (allocated
-          once when the module loads), <code>attemptCount</code> has <strong>stack-dynamic lifetime</strong>, and the
-          returned <code>SessionPayload</code> object has <strong>heap-dynamic lifetime</strong> managed by V8&apos;s
-          garbage collector.
+          <strong>Lifetime:</strong> <code>SECRET</code> has <strong>static/module lifetime</strong> (allocated once when
+          the module loads), <code>attemptCount</code> has <strong>stack-dynamic lifetime</strong>, and the returned
+          <code>SessionPayload</code> object has <strong>heap-dynamic lifetime</strong> managed by V8&apos;s garbage collector.
         </li>
         <li>
-          <strong>Binding Time:</strong> Type bindings (<code>rawToken: string</code>) occur{" "}
-          <strong>statically at compile time</strong> via <code>tsc</code>; value and heap address bindings for{" "}
-          <code>payload</code> occur <strong>dynamically at runtime</strong>.
+          <strong>Binding Time:</strong> Type bindings (<code>token: string</code>) occur <strong>statically at compile
+          time</strong> via <code>tsc</code>; value and heap address bindings for <code>payload</code> occur
+          <strong>dynamically at runtime</strong>.
+        </li>
+        <li>
+          <strong>Static vs Dynamic Binding (Lecture 6):</strong> <code>const</code> bindings are static (immutable
+          reference); <code>let</code> bindings are dynamic (mutable reference). TypeScript&apos;s structural type system
+          means type compatibility is checked statically, but the actual object shape binding happens at runtime.
         </li>
       </ul>
 
@@ -100,8 +109,8 @@ export async function getSession(): Promise<SessionPayload | null> {
       </div>
 
       <p>
-        <strong>4-Criteria Evaluation:</strong> <em>Readability</em> is high because <code>const</code> vs.{" "}
-        <code>let</code> and explicit <code>interface</code> declarations document mutability and shape.{" "}
+        <strong>4-Criteria Evaluation:</strong> <em>Readability</em> is high because <code>const</code> vs.
+        <code>let</code> and explicit <code>interface</code> declarations document mutability and shape.
         <em>Writability</em> benefits from local type inference. <em>Reliability</em> is very high due to compile-time
         type checking and block scoping. <em>Cost</em> is zero at runtime because all type annotations are erased during
         transpilation.
@@ -115,17 +124,25 @@ session.role = "LECTURER"; // Succeeds! 'const' freezes the pointer, NOT heap pr
 
 for (var i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 10); // Prints 3, 3, 3 (single hoisted function binding)
-}`}</code>
+}`}
+</code>
         </pre>
         <p style={{ margin: "0.5rem 0 0" }}>
           <strong>Why it fails:</strong> <code>const</code> prevents reassigning the variable reference, not mutating
-          fields on the heap object (use <code>Readonly&lt;T&gt;</code> for compile-time immutability). Similarly,{" "}
-          <code>var</code> shares one binding across all loop iterations; replacing <code>var</code> with{" "}
+          fields on the heap object (use <code>Readonly&lt;T&gt;</code> for compile-time immutability). Similarly,
+          <code>var</code> shares one binding across all loop iterations; replacing <code>var</code> with
           <code>let</code> creates a fresh per-iteration binding (<code>0, 1, 2</code>).
         </p>
       </div>
 
       <h2>2.2 Expressions and Assignment (Lecture 7)</h2>
+      <p>
+        Per Lecture 7 (Mogensen Ch. 6–7), every language must answer six design questions for expressions:
+        Precedence, Associativity, Operand Evaluation Order, Side Effects, Operator Overloading, and Type Mixing.
+        TypeScript follows C-based precedence (highest: <code>()</code>, unary <code>+/-</code>, multiplicative
+        <code>*/%</code>, additive <code>+/-</code>, relational, equality, Boolean <code>&&</code>, Boolean <code>||</code>,
+        lowest: conditional <code>?:</code>, assignment).
+      </p>
       <CodeBlock
         filename="app/api/chat/route.ts (Lines 15–35)"
         code={`export async function POST(req: NextRequest) {
@@ -150,12 +167,10 @@ for (var i = 0; i < 3; i++) {
       />
       <p>
         <strong>Precedence, Associativity &amp; Type Conversion:</strong> Nullish coalescing (<code>??</code>)
-        supplies a fallback <code>&quot;1&quot;</code> before explicit <code>Number()</code> conversion. Strict
-        inequality (<code>!==</code>) and relational operators (<code>&gt;</code>, <code>&lt;=</code>) bind tighter
-        than short-circuit logical AND (<code>&amp;&amp;</code>), preventing unnecessary conversions when{" "}
-        <code>rawLimit</code> is <code>null</code>. Parentheses in <code>(page - 1) * limit</code> override
-        multiplication precedence, while <code>const &#123; searchParams &#125;</code> performs atomic object
-        destructuring assignment.
+        supplies a fallback only on <code>null</code>/<code>undefined</code> (unlike <code>||</code> which triggers on
+        any falsy value). Strict inequality (<code>!==</code>) and relational operators (<code>&gt;</code>, <code>&lt;=</code>)
+        bind tighter than short-circuit logical AND (<code>&amp;&amp;</code>). Parentheses in <code>(page - 1) * limit</code>
+        override multiplication precedence. Destructuring assignment ({'const { searchParams } = new URL(...)'}) performs atomic object destructuring.
       </p>
 
       <div className="table-wrap">
@@ -173,11 +188,11 @@ for (var i = 0; i < 3; i++) {
               <td><code>===</code> vs. <code>==</code></td>
               <td><code>===</code> checks value &amp; type; <code>==</code> coerces types.</td>
               <td>Always use <code>===</code> / <code>!==</code> for deterministic equality.</td>
-              <td><code>if (role === &quot;LECTURER&quot;) &#123; ... &#125;</code></td>
+              <td>{'if (role === "LECTURER") { … }'}</td>
             </tr>
             <tr>
               <td><code>??</code> vs. <code>||</code></td>
-              <td><code>??</code> triggers only on <code>null</code>/<code>undefined</code>; <code>||</code> triggers on any falsy value (<code>0</code>, <code>&quot;&quot;</code>).</td>
+              <td><code>??</code> triggers only on <code>null</code>/<code>undefined</code>; <code>||</code> triggers on any falsy value (<code>0</code>, <code>""</code>).</td>
               <td>Use <code>??</code> when <code>0</code> or <code>false</code> is valid; use <code>||</code> for empty strings.</td>
               <td><code>const port = envPort ?? 0;</code></td>
             </tr>
@@ -185,16 +200,22 @@ for (var i = 0; i < 3; i++) {
               <td>Type Guard vs. <code>as</code></td>
               <td><code>typeof</code>/<code>instanceof</code> verify at runtime; <code>as</code> only silences the compiler.</td>
               <td>Use runtime guards on external HTTP inputs; use <code>as</code> only when externally proven.</td>
-              <td><code>if (typeof x === &quot;string&quot;) x.trim();</code></td>
+              <td><code>if (typeof x === "string") x.trim();</code></td>
+            </tr>
+            <tr>
+              <td>Conditional <code>? :</code> vs. <code>if/else</code></td>
+              <td>Conditional is an expression (yields value); <code>if/else</code> is a statement.</td>
+              <td>Use <code>? :</code> for inline value selection; <code>if/else</code> for side effects.</td>
+              <td><code>const label = count === 0 ? "none" : count;</code></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p>
-        <strong>4-Criteria Evaluation:</strong> <em>Readability</em> is strong with explicit parentheses and{" "}
-        <code>??</code>. <em>Writability</em> is high thanks to destructuring and optional chaining (<code>?.</code>).{" "}
-        <em>Reliability</em> is protected at compile time against invalid arithmetic, though unsafe <code>as</code>{" "}
+        <strong>4-Criteria Evaluation:</strong> <em>Readability</em> is strong with explicit parentheses and
+        <code>??</code>. <em>Writability</em> is high thanks to destructuring and optional chaining (<code>?.</code>).
+        <em>Reliability</em> is protected at compile time against invalid arithmetic, though unsafe <code>as</code>
         casts can bypass checks. <em>Cost</em> is minimal in V8.
       </p>
 
@@ -205,16 +226,23 @@ for (var i = 0; i < 3; i++) {
 const skip = requestedSkip || 20; // BUG: 0 is falsy -> evaluates to 20 instead of 0!
 
 const userLimit: any = "10";
-const total = userLimit + 5;      // BUG: Evaluates to "105" (string), NOT 15 (number)!`}</code>
+const total = userLimit + 5;      // BUG: Evaluates to "105" (string), NOT 15 (number)!`}
+</code>
         </pre>
         <p style={{ margin: "0.5rem 0 0" }}>
-          <strong>Why it fails:</strong> <code>||</code> treats numeric <code>0</code> as falsy (use{" "}
+          <strong>Why it fails:</strong> <code>||</code> treats numeric <code>0</code> as falsy (use
           <code>requestedSkip ?? 20</code>), while binary <code>+</code> performs string concatenation whenever either
-          operand is a string.
+          operand is a string. TypeScript&apos;s structural typing with <code>any</code> disables compile-time protection.
         </p>
       </div>
 
       <h2>2.3 Control Structures (Lecture 8)</h2>
+      <p>
+        Per Lecture 8 (Mogensen Ch. 6), control structures are of two kinds: Selection (two-way <code>if/else</code>,
+        multiple-way <code>switch/match</code>) and Iteration (counter-controlled, logically-controlled, user-located
+        with <code>break/continue</code>, data-structure-based <code>for...of</code>, or recursion). Modern languages
+        enforce one entry and clear exits (no jumping into loop bodies).
+      </p>
       <CodeBlock
         filename="lib/tools.ts (Lines 1–45)"
         code={`export async function searchNotes(query: string): Promise<string> {
@@ -250,9 +278,9 @@ const total = userLimit + 5;      // BUG: Evaluates to "105" (string), NOT 15 (n
           <tbody>
             <tr>
               <td>Selection</td>
-              <td><code>if / else</code> vs. <code>switch</code> with <code>never</code> check</td>
-              <td>Use <code>if/else</code> for boolean ranges; use <code>switch</code> for fixed literal unions.</td>
-              <td><code>switch (ext) &#123; case &quot;.md&quot;: ... &#125;</code></td>
+              <td><code>if / else</code> vs. <code>switch</code> with <code>never</code> exhaustiveness check</td>
+              <td>Use <code>if/else</code> for boolean ranges; use <code>switch</code> for fixed literal unions (discriminated unions).</td>
+              <td>{'switch (ext) { case ".md": … }'}</td>
             </tr>
             <tr>
               <td>Iteration</td>
@@ -264,16 +292,16 @@ const total = userLimit + 5;      // BUG: Evaluates to "105" (string), NOT 15 (n
               <td>Error Handling</td>
               <td><code>try / catch</code> vs. Discriminated <code>Result&lt;T, E&gt;</code></td>
               <td>Use <code>try/catch</code> at I/O boundaries; use <code>Result</code> unions for expected domain errors.</td>
-              <td><code>type Result&lt;T&gt; = &#123; ok: true; data: T &#125; | &#123; ok: false &#125;;</code></td>
+              <td>{'type Result<T> = { ok: true; data: T } | { ok: false };'}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p>
-        <strong>4-Criteria Evaluation:</strong> <em>Readability</em> and <em>Writability</em> are high because{" "}
+        <strong>4-Criteria Evaluation:</strong> <em>Readability</em> and <em>Writability</em> are high because
         <code>async/await</code> allows sequential I/O inside <code>for...of</code> and <code>try/catch</code> without
-        callback nesting. <em>Reliability</em> is strengthened by <code>error: unknown</code> catch typing.{" "}
+        callback nesting. <em>Reliability</em> is strengthened by <code>error: unknown</code> catch typing.
         <em>Cost</em> is negligible unless an exception is thrown (which captures a V8 stack trace).
       </p>
 
@@ -286,15 +314,26 @@ const total = userLimit + 5;      // BUG: Evaluates to "105" (string), NOT 15 (n
     contents.push(await fs.readFile(file, "utf-8"));
   });
   return contents; // BUG: Always returns [] before any file read finishes!
-}`}</code>
+}`}
+</code>
         </pre>
         <p style={{ margin: "0.5rem 0 0" }}>
-          <strong>Why it fails:</strong> <code>forEach</code> ignores returned Promises and never awaits them. Use{" "}
+          <strong>Why it fails:</strong> <code>forEach</code> ignores returned Promises and never awaits them. Use
           <code>for (const file of filenames)</code> or <code>await Promise.all(filenames.map(...))</code> instead.
+          This is a direct consequence of the control structure semantics: <code>forEach</code> does not respect
+          async/await, unlike <code>for...of</code> which does.
         </p>
       </div>
 
       <h2>2.4 Subprograms (Lecture 9)</h2>
+      <p>
+        Per Lecture 9 (Mogensen Ch. 5), a subprogram call has three rules: single entry point, caller waits (suspended),
+        control returns to caller. Parameter passing modes: <strong>In mode</strong> (actual → formal), <strong>Out
+        mode</strong> (actual ← formal), <strong>Inout mode</strong> (actual ⇄ formal). Implementation models: By value,
+        By result, By value-result, By reference (pass-by-sharing), By name. TypeScript/JavaScript use
+        <strong>Call-by-Sharing</strong> (pass-by-value of object references): primitives are passed by value, objects
+        are passed by sharing (the reference is copied).
+      </p>
       <CodeBlock
         filename="lib/tools.ts (Lines 50–85)"
         code={`export const mcpHandler = createMcpHandler((server) => {
@@ -330,10 +369,11 @@ const total = userLimit + 5;      // BUG: Evaluates to "105" (string), NOT 15 (n
 });`}
       />
       <p>
-        <strong>Parameter Passing &amp; Subprogram Semantics:</strong> TypeScript uses{" "}
-        <strong>Call-by-Value</strong> for primitives (<code>sides: number = 6</code>) and{" "}
-        <strong>Call-by-Sharing</strong> (pass-by-value of object references) for objects (<code>query: string</code> in Zod schema).
-        Higher-order arrow callbacks inside <code>server.registerTool(...)</code> capture lexical closures cleanly.
+        <strong>Parameter Passing &amp; Subprogram Semantics:</strong> TypeScript uses <strong>Call-by-Value</strong>
+        for primitives (<code>sides: number = 6</code>) and <strong>Call-by-Sharing</strong> (pass-by-value of object
+        references) for objects (<code>query: string</code> in Zod schema). Higher-order arrow callbacks inside
+        <code>server.registerTool(...)</code> capture lexical closures cleanly. The <code>optional().default(6)</code>
+        demonstrates default parameter handling (Lecture 9).
       </p>
 
       <div className="table-wrap">
@@ -351,19 +391,19 @@ const total = userLimit + 5;      // BUG: Evaluates to "105" (string), NOT 15 (n
               <td>Function Declaration</td>
               <td>Hoisted; dynamic <code>this</code>; named in stack traces.</td>
               <td>Top-level exported service functions and API helpers.</td>
-              <td><code>export async function getUser(id: string) &#123;&#125;</code></td>
+              <td><code>export async function getUser(id: string) {}</code></td>
             </tr>
             <tr>
               <td>Arrow Function</td>
               <td>Not hoisted; lexical <code>this</code> binding; concise syntax.</td>
               <td>Callbacks, MCP tool handlers, array combinators.</td>
-              <td><code>items.map((x) =&gt; x.title)</code></td>
+              <td>{'items.map((x) => x.title)'}</td>
             </tr>
             <tr>
               <td>Generic Function <code>&lt;T&gt;</code></td>
               <td>Parametric polymorphism preserving input-to-output types.</td>
               <td>Reusable API envelopes, cache helpers, and wrappers.</td>
-              <td><code>function ok&lt;T&gt;(data: T) &#123; return &#123; ok: true, data &#125;; &#125;</code></td>
+              <td>{'function ok<T>(data: T) { return { ok: true, data }; }'}</td>
             </tr>
           </tbody>
         </table>
@@ -380,11 +420,12 @@ const total = userLimit + 5;      // BUG: Evaluates to "105" (string), NOT 15 (n
         <pre style={{ marginTop: "0.5rem" }}>
           <code>{`function normalizeQuery(filter: { courseCode: string; tags: string[] }) {
   filter.tags.push("verified"); // Mutates the caller's original array on the heap!
-}`}</code>
+}`}
+</code>
         </pre>
         <p style={{ margin: "0.5rem 0 0" }}>
-          <strong>Why it fails:</strong> Because object references are passed by sharing, mutating{" "}
-          <code>filter.tags</code> alters the caller&apos;s array. Annotating parameters with{" "}
+          <strong>Why it fails:</strong> Because object references are passed by sharing, mutating
+          <code>filter.tags</code> alters the caller&apos;s array. Annotating parameters with
           <code>Readonly&lt;...&gt;</code> and <code>readonly string[]</code> catches accidental mutations at compile
           time.
         </p>
