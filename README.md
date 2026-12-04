@@ -25,10 +25,3 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
    ```
 2. Log in to [Vercel](https://vercel.com) with your GitHub account.
 3. Click **Add New... -> Project**, import your GitHub repository, and click **Deploy** (zero environment variables required for the report website).
-
-## Before Final Submission Checklist
-
-- Update group member names, student IDs, and signatures in `src/app/integrity-references/page.tsx`.
-- Update the live Sample Application URL (`CampusVault MCP`) and GitHub repository URL across `src/app/page.tsx`, `src/app/sample-application/page.tsx`, and `src/app/integrity-references/page.tsx`.
-- Update the Week 12 audience quiz results in `src/app/short-training/page.tsx` with your actual classroom data.
-- Visit `/print` on your deployed Vercel site and press `Ctrl+P` (`Cmd+P` on macOS) -> **Save as PDF** to generate the softcopy PDF required for submission by **14 Jan 2027, 10:00 AM**.
